@@ -1,0 +1,38 @@
+# 构建产物
+build/
+dist/
+*.app
+*.app.zip
+*.o
+*.d
+*.dSYM/
+FileSeeker/fileseeker
+FileSeeker/fileseeker_*
+FileSeeker/fs_*
+test/Probe
+.swiftpm/
+Package.resolved
+
+# 本地索引与数据（含完整路径，绝不入库）
+*.db
+*.db-wal
+*.db-shm
+Library/
+
+# 7-Zip 引擎（构建时从 vendor/7z-mac.tar.xz 解出，不入库）
+vendor/7zmac/
+
+# macOS
+.DS_Store
+._*
+*.ips
+*.crash
+
+# 编辑器
+.vscode/
+.idea/
+*.xcodeproj/
+*.xcworkspace/
+
+# 本地临时
+*.log
