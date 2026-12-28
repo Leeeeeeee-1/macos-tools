@@ -2,11 +2,18 @@
 
 零依赖的 macOS 小工具合集，各自独立源码目录、独立构建、独立产物：
 
+```
+macos-tools/
+├── FileSeeker/            文件搜索
+├── Squash/                压缩解压
+└── ClearFileAttributes/   清除文件属性
+```
+
 | 目录 | 工具 | 做什么 | 构建产物 |
 |---|---|---|---|
-| [`FileSeeker/`](./FileSeeker) | **FileSeeker（文件搜索）** | 按文件名快查 + 图形化筛选（类型 / 扩展名多选 / 修改时间）+ 排序，菜单栏常驻、开机自启 | `FileSeeker/dist/FileSeeker.app` |
-| [`Squash/`](./Squash) | **Squash（压缩解压）** | 全格式解压（7-Zip 引擎）、标准 ZIP 压缩、AES-256 加密、GBK 中文名修复、批量/嵌套解压、Finder 右键 | `Squash/build/Squash.app` |
-| [`ClearFileAttributes/`](./ClearFileAttributes) | **清除文件属性** | Finder 右键快速操作：解锁并递归清除文件的全部扩展属性（quarantine / 标签等） | `~/Library/Services/清除文件属性.workflow`（Automator 服务） |
+| [`FileSeeker/`](./FileSeeker)（文件搜索） | **FileSeeker** | 按文件名快查 + 图形化筛选（类型 / 扩展名多选 / 修改时间）+ 排序，菜单栏常驻、开机自启 | `FileSeeker/dist/FileSeeker.app` |
+| [`Squash/`](./Squash)（压缩解压） | **Squash** | 全格式解压（7-Zip 引擎）、标准 ZIP 压缩、AES-256 加密、GBK 中文名修复、批量/嵌套解压、Finder 右键 | `Squash/build/Squash.app` |
+| [`ClearFileAttributes/`](./ClearFileAttributes)（清除文件属性） | **清除文件属性** | Finder 右键快速操作：解锁并递归清除文件的全部扩展属性（quarantine / 标签等） | `~/Library/Services/清除文件属性.workflow`（Automator 服务） |
 
 三者都无第三方依赖、无 Electron、无网络请求、无遥测，macOS 13+（Apple Silicon），MIT 许可。
 
@@ -29,7 +36,7 @@ cd Squash && INSTALL=1 ./build.sh
 
 ## 各目录说明
 
-### FileSeeker/
+### FileSeeker/（文件搜索）
 
 详见 [`FileSeeker/README.md`](./FileSeeker/README.md)。核心能力：
 
@@ -38,7 +45,7 @@ cd Squash && INSTALL=1 ./build.sh
 - 四列表格（名称 / 类型 / 修改时间 / 完整路径），表头排序、双击打开、右键在 Finder 显示 / 复制路径；
 - 菜单栏常驻（无 Dock 图标），`SMAppService` 原生开机自启。
 
-### Squash/
+### Squash/（压缩解压）
 
 详见 [`Squash/README.md`](./Squash/README.md)。核心能力：
 
@@ -47,7 +54,7 @@ cd Squash && INSTALL=1 ./build.sh
 - 解压前重写 GBK 文件名并补 UTF-8 标志位（GB18030 → Big5 → Shift-JIS 判定），不重压缩、CRC 不变；
 - 批量解压、嵌套解压（最深 3 层）、给已有 ZIP 加密码、Finder 右键服务与 `squash://` URL scheme。
 
-### ClearFileAttributes/
+### ClearFileAttributes/（清除文件属性）
 
 详见 [`ClearFileAttributes/README.md`](./ClearFileAttributes/README.md)。Finder 快速操作（Automator 服务）：
 
