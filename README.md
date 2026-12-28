@@ -1,17 +1,14 @@
 # macOS 小工具
 
-两个零依赖、纯原生 AppKit 的 macOS 小工具合集，各自独立源码目录、独立构建、独立产物：
+零依赖的 macOS 小工具合集，各自独立源码目录、独立构建、独立产物：
 
 | 目录 | 工具 | 做什么 | 构建产物 |
 |---|---|---|---|
 | [`FileSeeker/`](./FileSeeker) | **FileSeeker（文件搜索）** | 按文件名快查 + 图形化筛选（类型 / 扩展名多选 / 修改时间）+ 排序，菜单栏常驻、开机自启 | `FileSeeker/dist/FileSeeker.app` |
 | [`Squash/`](./Squash) | **Squash（压缩解压）** | 全格式解压（7-Zip 引擎）、标准 ZIP 压缩、AES-256 加密、GBK 中文名修复、批量/嵌套解压、Finder 右键 | `Squash/build/Squash.app` |
+| [`ClearFileAttributes/`](./ClearFileAttributes) | **清除文件属性** | Finder 右键快速操作：解锁并递归清除文件的全部扩展属性（quarantine / 标签等） | `~/Library/Services/清除文件属性.workflow`（Automator 服务） |
 
-两个工具都满足：
-
-- **纯 Swift + AppKit**，无第三方依赖、无 Electron、无网络请求、无遥测；
-- macOS 13+（Apple Silicon），约 6 MB 级别；
-- **MIT 许可**，可自由使用和修改。
+三者都无第三方依赖、无 Electron、无网络请求、无遥测，macOS 13+（Apple Silicon），MIT 许可。
 
 ## 快速开始
 
@@ -49,6 +46,17 @@ cd Squash && INSTALL=1 ./build.sh
 - 压缩输出标准 ZIP，可选 `ZipCrypto` 或 `AES-256`；
 - 解压前重写 GBK 文件名并补 UTF-8 标志位（GB18030 → Big5 → Shift-JIS 判定），不重压缩、CRC 不变；
 - 批量解压、嵌套解压（最深 3 层）、给已有 ZIP 加密码、Finder 右键服务与 `squash://` URL scheme。
+
+### ClearFileAttributes/
+
+详见 [`ClearFileAttributes/README.md`](./ClearFileAttributes/README.md)。Finder 快速操作（Automator 服务）：
+
+- 右键选中的文件/文件夹 → 快速操作 → **清除文件属性**；
+- 先 `chflags -R nouchg` 解除 `uchg` 锁定，再 `xattr -cr` 递归清除全部扩展属性（`com.apple.quarantine`、颜色标签等），不改权限位与 ACL；
+- 跳过 `/`、`/System`、`/usr`、`/bin`、`/sbin`、`/private`、`/Applications`；
+- 失败弹窗列出原因（多为 SIP 保护），成功发系统通知。
+
+安装：`cp -R ClearFileAttributes/清除文件属性.workflow ~/Library/Services/`
 
 ## 历史
 
