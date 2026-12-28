@@ -6,9 +6,9 @@ dist/
 *.o
 *.d
 *.dSYM/
-FileSeeker/fileseeker
-FileSeeker/fileseeker_*
-FileSeeker/fs_*
+macOS本地文件检索/fileseeker
+macOS本地文件检索/fileseeker_*
+macOS本地文件检索/fs_*
 test/Probe
 .swiftpm/
 Package.resolved
